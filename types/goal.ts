@@ -1,13 +1,16 @@
-// shared/types/goals.ts
+/**
+ * This file contains the types for the GoalHandler class
+ */
 
 // DailyGoal ...
 export interface DailyGoal {
-  id: string
+  id: number
   title: string
   description: string
-  completed: boolean
-  start: string
-  deadline: string
+  isCompleted: boolean
+  startDate: string
+  deadlineDate: string
+  point: number
 }
 
 /**

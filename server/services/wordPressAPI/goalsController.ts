@@ -1,15 +1,39 @@
 /**
- * Import our Goal Type Obj
+ * Import the type of goal from the types 
  * 
 */
 import { DailyGoal } from "~~/types/goal";
 
 /** 
- * I'll be using oop on this local Server 
+ * will be using OOP design pattern and principles to create a class that will handle the
+ * goal data and the connection to the wordpress api 
 */
 export class GoalHandler {
+  /**
+   * This class handles the goal data and the connection to the wordpress api
+   * 
+   */
+  protected config = useRuntimeConfig();
+
+  constructor() 
+  {
   
+ 
+  }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 export const goalsController = {
   // Fetch posts from wordpress
@@ -54,7 +78,7 @@ export const goalsController = {
         body: {
           title: data.title || 'no title ',
           description: data.description || 'none found',
-          completed: data.completed ? 'true' : 'false',
+          completed: data.isCompleted ? 'true' : 'false',
         },
       });
       console.log('Data From Clients', postGoals)
