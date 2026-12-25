@@ -1,11 +1,9 @@
 <!-- app.vue -->
 <template>
-  <div>
+  <div class="">
     <NuxtLayout>
-
       <!-- NuxtPage automatically watches for your configuration transitions -->
       <NuxtPage />
-      
     </NuxtLayout>
   </div>
 </template>

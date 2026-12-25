@@ -1,7 +1,4 @@
 <script setup>
-    definePageMeta({layout: 'test'})
-    
-        
     const store = useUserStore()
 </script>
 

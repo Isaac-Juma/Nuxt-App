@@ -24,6 +24,6 @@
 
       <h1 class="text-lg font-bold">SOLO-LEVELING</h1>
 
-      <Navigation />
+      <NavMenu/>
   </div>
 </template>

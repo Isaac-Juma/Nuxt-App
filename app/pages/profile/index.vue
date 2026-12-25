@@ -1,23 +1,21 @@
 <script setup>
   /**
-   * 1. Import My dashboard component
-   * 2. Import My layout design
+   * 
   */
-  definePageMeta({layout: 'test'})
-
-  import UserDashboard from '~/components/userDashboard.vue';
-  import { useRouter } from 'vue-router';
-  
-  const route = useRouter();
-
+ definePageMeta({layout:"dashboard"})
+  const router = useRouter();
+  // const isLoggedIn = false;
+  // if (!isLoggedIn) {
+  //   await navigateTo('/profile')
+  // }
 </script>
 
 <template>
-  <span @click="route.back()">back</span>
-
   <div class="flex flex-col ">
-    <span class="flex justify-center rounded-xl m-2 p-2 text-bold">Dashboard</span>
-
+    <button type="submit" @click="router.back()">
+      <span>Go-Back</span>
+    </button>
+    <span class="flex justify-center rounded-xl m-2 p-2 font-bold">Dashboard</span>
     <!--User Dashboard-->
     <UserDashboard />
   </div>

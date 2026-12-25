@@ -1,16 +1,4 @@
 <script setup lang="ts">
-/**
- * 1.Import all my ui designs 
- * Also i Just love to do the import manually since they are on a subfoldedr
- * There is a way to make nuxt import it manually, config.nuxt is where to add  it
- * 2.Import my data from api calls 
- */
-  //UI LAYOUTS
-  import UserGoals from '~/components/Tailwindcss_Ui_Design/UserGoals.vue';
-  import UserPoints from '~/components/Tailwindcss_Ui_Design/UserPoints.vue';
-  import DailyQuest from   '~/components/Tailwindcss_Ui_Design/DailyQuest.vue';
-  import Rewards from '~/components/Tailwindcss_Ui_Design/Rewards.vue';
-
   // UI Components with their logic inside
   import CreateGoals from '~/components/goals/createGoals.vue';
   import DailyGoal from '../components/goals/DailyGoal.vue';
@@ -19,7 +7,6 @@
   //Business logic
   import { useDailyGoals } from '~/composables/goals/DailyGoals';
   import { useDailyReward } from '~/composables/goals/DailyRewards.js';
-  import CompletedGoals from './Tailwindcss_Ui_Design/forms/CompletedGoals.vue';
   import { useGoalsStore } from '~/stores/goalsData.js'
 
   // logic for inserting data to thiS components

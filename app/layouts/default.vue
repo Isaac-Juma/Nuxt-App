@@ -4,22 +4,24 @@
 
 <template>
     <!--PAGE Header-->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 min-h-screen 
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 min-h-screen
+        bg-blue-300 border-40 border-black"
+        id=""
+        name=""
+    >
 
-    ">
         <header class="headerBox col-span-1 
             justify-between items-center sticky top-0 z-50
             md:col-span-2 
-            lg:col-span-3
-        ">
+            lg:col-span-3"
+        >
             <Header />
         </header>
 
         <!--Main Content Area-->
         <main class="main_page col-span-1
-            md:col-span-2
-            lg:col-span-3
-        "
+            md:col-span-1
+            lg:col-span-2"
             id=""
             name=""
         >
@@ -29,19 +31,21 @@
         <!--Aside Panel-->
         <aside class="side_panel col-span-1
             md:col-span-2
-            lg:col-span-3
-        ">
-            <slot name="aside" />
-            <SidePanel />
+            lg:col-span-1"
+        >
+            <slot name="aside">
+              <SidePanel />
+            </slot>
         </aside>
 
         <!--PAGE Footer-->
         <footer class="footerBox col-span-1
             md:col-span-2
-            lg:col-span-3   
-        ">
-            <slot name="footer" />
-            <FooterPage />
+            lg:col-span-3"
+        >
+            <slot name="footer">
+              <Footer />
+            </slot>
         </footer>
     </div>
 </template>

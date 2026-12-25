@@ -1,9 +1,6 @@
 <script setup lang="ts">
-    // definePageMeta({layout: 'default'})
-    import { useDailyReward } from '~/composables/goals/DailyRewards';
-    import type { Reward } from '~~/shared/types/goal';
-    import BaseButton from '../Tailwindcss_Ui_Design/BaseButton.vue';
-
+import { useDailyReward } from '~/composables/goals/DailyRewards';
+import type { Reward } from '~~/types/goal';
     const { addReward, userRewards } = useDailyReward();
     const title = ref<string>('');
     const describe = ref<string>('');

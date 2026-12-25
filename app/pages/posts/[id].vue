@@ -1,6 +1,4 @@
 <script setup>
-import { useAsyncData, useRoute } from '#app'
-
 // 1. Look at the web browser address bar to see what ID number was clicked
 const route = useRoute()
 const postId = route.params.id
