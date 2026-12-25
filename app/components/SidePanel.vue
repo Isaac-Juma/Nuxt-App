@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import BaseButton from './Tailwindcss_Ui_Design/BaseButton.vue';
-
 
 </script>
 
