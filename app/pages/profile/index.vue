@@ -2,12 +2,8 @@
   /**
    * 
   */
- definePageMeta({layout:"dashboard"})
+ definePageMeta({layout:"profile"});
   const router = useRouter();
-  // const isLoggedIn = false;
-  // if (!isLoggedIn) {
-  //   await navigateTo('/profile')
-  // }
 </script>
 
 <template>
@@ -16,7 +12,7 @@
       <span>Go-Back</span>
     </button>
     <span class="flex justify-center rounded-xl m-2 p-2 font-bold">Dashboard</span>
-    <!--User Dashboard-->
-    <UserDashboard />
+    <!-- User Dashboard
+    <UserDashboard/> -->
   </div>
 </template>

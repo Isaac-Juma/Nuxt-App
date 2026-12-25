@@ -9,7 +9,8 @@ const navLinks = [
     { name: 'Contact', path: '/contact', label: 'Contact Us' },
     { name: 'Services', path: '/services', label: 'Services' },
     { name: 'Login', path: '/login', label: 'Login' },
-    { name: 'Profile', path: '/profile', label: 'Profile' }
+    { name: 'Profile', path: '/profile', label: 'Profile' },
+    { name: 'System', path: '/system', label:'Level Up' }
 ];
 </script>
  

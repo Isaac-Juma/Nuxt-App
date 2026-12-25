@@ -1,5 +1,4 @@
 <script setup>
-    definePageMeta({layout:"full-width"})
     const store = useUserStore()
 </script>
 

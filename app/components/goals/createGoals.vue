@@ -1,41 +1,40 @@
 <script setup lang="ts">
-// inserting data to user components
+/**
+* The goal type-object data that the system expects
+ */
 import { useDailyGoals } from '~/composables/goals/DailyGoals';
 import type { DailyGoal } from '~~/types/goal';
 
-// our system { Goal } object type
-// import type { DailyGoal } from '~~/shared/types/goal.ts'
-
 const { addGoal } = useDailyGoals();
+const newGoal =ref<DailyGoal>({
+  title:"",
+  description:"",
+  isCompleted:false,
+  startDate:"",
+  deadlineDate:"",
+  point:0
+});
 
-// const newGoal =ref<DailyGoal>({
-  
-// });
+const goalHandler = () => {
+  // 1. Save the goal to our goalsList
+  console.log('Plain Data:', JSON.parse(JSON.stringify(newGoal.value)))
+  console.log('Data', newGoal.value)
+  addGoal({...newGoal.value})
 
-// const goalHandler = () => {
-//   // 1. Save the goal to our goalsList
-//   console.log('Plain Data:', JSON.parse(JSON.stringify(newGoal.value)))
-//   console.log('Data', newGoal.value)
-//   addGoal({...newGoal.value})
-
-//   // 2. Clear the form fro next use
-//   newGoal.value = {
-//     id: Date.now().toString(),
-//     title: '',
-//     description: '',
-//     completed: false
-//   }
-// }
+  // 2. Clear the form fro next use
+  newGoal.value = {
+    title: '',
+    description: '',
+    isCompleted: false,
+    startDate:'',
+    deadlineDate:'',
+    point:0
+  }
+}
 
 </script>
 
 <!--My GoalForm-->
 <template>
-  <GoalsForm @form-submit="goalHandler">
-    <span>Create Goal</span>
-    
-    <FormInput v-model="newGoal.title" type="text" placeholder="Your Goal Name">Goal Name</FormInput>
-    <FormInput v-model="newGoal.description" type="text" placeholder="Goal Description">Goal Description</FormInput>
-    <BaseButton type="submit" class="rounded-xl">goal</BaseButton>
-  </GoalsForm>
+  <span>Create Your Goal</span>
 </template>

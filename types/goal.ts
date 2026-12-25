@@ -4,7 +4,6 @@
 
 // DailyGoal ...
 export interface DailyGoal {
-  id: number
   title: string
   description: string
   isCompleted: boolean
@@ -17,7 +16,6 @@ export interface DailyGoal {
  * TextArea
  */
 export interface Journal {
-  id: string
   date: string
   title: string
   desc: string

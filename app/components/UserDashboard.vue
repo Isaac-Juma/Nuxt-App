@@ -22,85 +22,58 @@
 
 <template>
 
-  <div class="user-dashboard min-w-0 max-w-full overflow-hidden overflow-y-auto
-  m-2 p-2 border-4 rounded-2xl gap-4
-  grid grid-cols-1
-  md:grid-cols-2
-  lg:grid-cols-3
-  items-start
-  ">    
+  <div class="userDashboard min-w-10 max-w-full overflow-hidden overflow-y-auto
+    py-6 px-8 border-4 border-black rounded-2xl gap-4
+    grid grid-cols-1
+    md:grid-cols-2 
+    lg:grid-cols-3
+    items-start"
+  >    
     <div class="user col-span-1 flex justify-between items-center w-full 
       md:col-span-1 
-      lg:col-span-1
-    ">
-      <UserPoints class="">
-        <div class="user-points-box">
-          
-          Points: {{ userPoints }}
-        </div>
-      </UserPoints>
-      
-      <UserGoals class="user-Goals-box" @click="isClicked = !isClicked">
-        <span>Goals: {{ goalsList.length }}</span>
-        <div class="myGoals" v-if="isClicked">
-          <!--Only show when clicked-->
-          <ul v-for="goal in goalsList" :key="goal.id">
-            <li class="m-2 p-2 bg-gray-200 rounded-lg">GOAL : {{ goal.title }}</li>
-            <p class="m-1 p-2 bg-gray-100 rounded-lg">WHY : {{ goal.description }}</p>
-          </ul>
-        </div>
-      </UserGoals>
-
-      <Rewards class="col-span-1 md:col-span-1 lg:col-span-1"
-        @click="isOpen = !isOpen"
-      >
-        <span class="">Rewards: {{ userRewards.length }} </span> 
-        <div class="flex flex-row gap-4 justify-center items-center w-full font-semibold text-gray-800">
-          <!-- Arrow shifts down when open -->
-          <span :class="{ 'rotate-180': isOpen }" class="text-center transition-transform duration-300 text-xl">▼</span>
-        </div>
-        
-        <div v-if="isOpen"
-          class="flex justify-center items-center w-full"
-          name="rewards-box"
-        >
-          <ul class="space-y-4">
-            <li v-for="reward in userRewards" :key="reward.id"
-              class="bg-gray-200 text-center rounded-lg p-2">
-              {{ reward.title }}
-            </li>
-          </ul>
-        </div>
-      </Rewards>
-    </div>
-
-    <CompletedGoals
-      class="col-span-1 md:col-span-1 lg:col-span-1" @click="isAchieved = !isAchieved"
+      lg:col-span-1"
     >
-      <span>Achieved Goals : {{ archivedGoals.length }}</span>
-      <h1>{{  }}</h1>
-      <div v-if="isAchieved">
-        <ul v-for="achieved in archivedGoals" :key="achieved.id">
-          <li class="bg-green-200 m-4 p-4 rounded-lg">{{ achieved.title }}</li>
+      <div class="user-points-box">
+        Points: {{ userPoints }}
+      </div>
+      
+      <div class="myGoals" v-if="isClicked">
+        <span>Goals: {{ goalsList.length }}</span>
+        <!--Only show when clicked-->
+        <ul v-for="goal in goalsList" :key="goal.title">
+          <li class="m-2 p-2 bg-gray-200 rounded-lg">GOAL : {{ goal.title }}</li>
+          <p class="m-1 p-2 bg-gray-100 rounded-lg">WHY : {{ goal.description }}</p>
         </ul>
       </div>
-    </CompletedGoals>
-    
-    <DailyQuest class="col-span-1 md:col-span-2 lg:col-span-3">
 
-      <DailyGoal />
-
-    </DailyQuest>
-
-
-    <CreateGoals class="col-span-1 md:col-span-1 lg:col-span-1" />
+      <div class="flex flex-row gap-4 justify-center items-center w-full">
+        <span class="">Rewards: {{ userRewards.length }} </span> 
+        <!-- Arrow shifts down when open -->
+        <span :class="{ 'rotate-180': isOpen }" class="text-center transition-transform duration-300 text-xl">▼</span>
+      </div>
         
-    <!--
-      Rewards UI in 1st layer.
-      Rewards Gift Component together with its logic in 2nd layer
-    -->
-      <Rewards class="col-span-1 md:col-span-1 lg:col-span-1">
-        <RewardGifts />
-      </Rewards>
+      <div v-if="isOpen"
+        class="flex justify-center items-center w-full"
+        name="rewards-box"
+      >
+        <ul class="space-y-4">
+          <li v-for="reward in userRewards" :key="reward.id"
+            class="bg-gray-200 text-center rounded-lg p-2">
+            {{ reward.title }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div v-if="isAchieved">
+      <span>Achieved Goals : {{ archivedGoals.length }}</span>
+      <ul v-for="achieved in archivedGoals" :key="achieved.title">
+        <li class="bg-green-200 m-4 p-4 rounded-lg">{{ achieved.title }}</li>
+      </ul>
+    </div>
+
+    <DailyGoal/>
+    <CreateGoals/>
+    <RewardGifts/>
   </div>
 </template>
