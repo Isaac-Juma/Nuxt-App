@@ -1,11 +1,14 @@
 <!-- app.vue -->
 <template>
-  <div class="">
+  <!-- App title for SEO -->
+  <title>My Nuxt App</title>
+  <nav></nav>
+  <main class="">
     <NuxtLayout>
       <!-- NuxtPage automatically watches for your configuration transitions -->
       <NuxtPage />
     </NuxtLayout>
-  </div>
+  </main>
 </template>
 
 <style>
